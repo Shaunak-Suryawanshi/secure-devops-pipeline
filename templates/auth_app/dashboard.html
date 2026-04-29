@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-card">
+    <h2>Welcome, {{ user.username }}!</h2>
+    <p style="color: #666; margin-bottom: 30px;">You are now logged in to the Secure DevOps Pipeline.</p>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>{{ failed_attempts }}</h3>
+            <p>Failed Login Attempts</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ user.date_joined|date:"Y-m-d" }}</h3>
+            <p>Member Since</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ user.email }}</h3>
+            <p>Email Address</p>
+        </div>
+    </div>
+    
+    <div style="margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+        <h3 style="color: #333; margin-bottom: 15px;">📊 Security Information</h3>
+        <ul style="color: #666; line-height: 1.8;">
+            <li>Your session is securely managed by Django's session framework</li>
+            <li>Failed login attempts are tracked for security monitoring</li>
+            <li>This data will be used for threat detection in Phase 8</li>
+            <li>Your password is hashed using PBKDF2 algorithm</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}

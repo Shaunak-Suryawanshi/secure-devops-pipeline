@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  django:
+    build: .
+    container_name: secure_pipeline_django
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+      - django_data:/app/data
+    ports:
+      - "8000:8000"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: secure_pipeline_redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+  django_data:

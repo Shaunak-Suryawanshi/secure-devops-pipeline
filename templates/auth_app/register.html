@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Register</h2>
+    {% if form.errors %}
+    <div style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+        <strong>Please correct the following errors:</strong>
+        <ul style="margin-top: 10px; margin-left: 20px;">
+            {% for field, errors in form.errors.items %}
+                {% for error in errors %}
+                    <li>{{ field|title }}: {{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="id_username">Username</label>
+            <input type="text" id="id_username" name="username" required autofocus value="{{ form.username.value|default:'' }}">
+            {% if form.username.errors %}
+                <p style="color: #721c24; font-size: 12px;">{{ form.username.errors.0 }}</p>
+            {% endif %}
+            <p class="help-text">{{ form.username.help_text }}</p>
+        </div>
+        <div class="form-group">
+            <label for="id_email">Email</label>
+            <input type="email" id="id_email" name="email" required value="{{ form.email.value|default:'' }}">
+            {% if form.email.errors %}
+                <p style="color: #721c24; font-size: 12px;">{{ form.email.errors.0 }}</p>
+            {% endif %}
+            <p class="help-text">{{ form.email.help_text }}</p>
+        </div>
+        <div class="form-group">
+            <label for="id_password1">Password</label>
+            <input type="password" id="id_password1" name="password1" required>
+            {% if form.password1.errors %}
+                <p style="color: #721c24; font-size: 12px;">{{ form.password1.errors.0 }}</p>
+            {% endif %}
+            <p class="help-text">{{ form.password1.help_text }}</p>
+        </div>
+        <div class="form-group">
+            <label for="id_password2">Confirm Password</label>
+            <input type="password" id="id_password2" name="password2" required>
+            {% if form.password2.errors %}
+                <p style="color: #721c24; font-size: 12px;">{{ form.password2.errors.0 }}</p>
+            {% endif %}
+        </div>
+        <button type="submit" class="btn">Register</button>
+    </form>
+    <p style="text-align: center; margin-top: 20px; color: #666;">
+        Already have an account? <a href="{% url 'login' %}" style="color: #667eea;">Login here</a>
+    </p>
+</div>
+{% endblock %}

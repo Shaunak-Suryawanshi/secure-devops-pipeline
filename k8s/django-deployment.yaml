@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: django-deployment
+  labels:
+    app: django
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: django
+  template:
+    metadata:
+      labels:
+        app: django
+    spec:
+      initContainers:
+      - name: migrate
+        image: secure_pipeline_django:latest
+        imagePullPolicy: Never
+        command: ["python", "manage.py", "migrate", "--noinput"]
+        env:
+        - name: REDIS_HOST
+          value: "redis-service"
+        - name: REDIS_PORT
+          value: "6379"
+        volumeMounts:
+        - name: django-data
+          mountPath: /app/data
+      containers:
+      - name: django
+        image: secure_pipeline_django:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8000
+        env:
+        - name: REDIS_HOST
+          value: "redis-service"
+        - name: REDIS_PORT
+          value: "6379"
+        command: ["python", "manage.py", "runserver", "0.0.0.0:8000"]
+        volumeMounts:
+        - name: django-data
+          mountPath: /app/data
+      volumes:
+      - name: django-data
+        persistentVolumeClaim:
+          claimName: django-pvc
